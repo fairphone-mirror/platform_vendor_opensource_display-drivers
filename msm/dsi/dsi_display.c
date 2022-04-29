@@ -5420,14 +5420,14 @@ static struct attribute_group lcd_otp_data_fs_attrs_group = {
 static ssize_t sysfs_fp4_dsi_lcd_otp_read(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
-	int i, len = 0;
+//	int i, len = 0;
 
-	for (i = 0; i <= 256; i++)
-		len += snprintf((buf+len), PAGE_SIZE, "%x ", panel_mcf_data[i]);
+//	for (i = 0; i <= 256; i++)
+//		len += snprintf((buf+len), PAGE_SIZE, "%x ", panel_mcf_data[i]);
 
-	len += snprintf((buf+len), PAGE_SIZE, "\n");
+//	len += snprintf((buf+len), PAGE_SIZE, "\n");
 
-	return len;
+	return 0;//len;
 }
 
 static DEVICE_ATTR(fp4_lcd_otp_data, S_IRUGO, sysfs_fp4_dsi_lcd_otp_read, NULL);
