@@ -26,6 +26,10 @@
 #define HDR10_PLUS_VSIF_TYPE_CODE      0x81
 #define MAX_BRIGHTNESS_LEVEL 255
 
+#ifdef CONFIG_PROJECT_FP5
+#define T2M_DISABLE_BL_THERMAL		0x01
+#endif
+
 /* Autorefresh will occur after FRAME_CNT frames. Large values are unlikely */
 #define AUTOREFRESH_MAX_FRAME_CNT 6
 
@@ -261,7 +265,7 @@ static int sde_backlight_setup(struct sde_connector *c_conn,
 	 * In TVM, thermal cooling device is not enabled. Registering with dummy
 	 * thermal device will return a NULL leading to a failure. So skip it.
 	 */
-	if (sde_in_trusted_vm(sde_kms))
+	if (sde_in_trusted_vm(sde_kms) || T2M_DISABLE_BL_THERMAL)
 		goto done;
 
 	c_conn->n.notifier_call = sde_backlight_cooling_cb;
