@@ -128,7 +128,9 @@ void iris_lp_init(void)
 	iris_abyp_mode = IRIS_ABYP_MODE;
 #endif
 
-	pcfg->read_path = PATH_I2C; //PATH_I2C;
+/*INFO:[BEGIN][FP5V-485] by jianxiang.huang for FP5V remarks: fix display abnormal issue while booting up firstly.*/
+	pcfg->read_path = PATH_DSI; //PATH_DSI;
+/* [END] by jianxiang.huang */
 
 	pcfg->abyp_ctrl.pending_mode = MAX_MODE;
 	mutex_init(&pcfg->abyp_ctrl.abyp_mutex);
