@@ -123,6 +123,7 @@ def define_fps(t, v, lt=None):
             "CONFIG_SYNC_FILE",
             "CONFIG_DRM_MSM_DSI",
             "CONFIG_DRM_MSM_DP",
+            "CONFIG_DRM_MSM_DP_MST",
             "CONFIG_DSI_PARSER",
             "CONFIG_DRM_SDE_WB",
             "CONFIG_DRM_SDE_RSC",
